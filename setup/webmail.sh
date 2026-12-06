@@ -155,18 +155,22 @@ cat > ${RCM_PLUGIN_DIR}/carddav/config.inc.php <<EOF;
 /* Do not edit. Written by Mail-in-a-Box. Regenerated on updates. */
 \$prefs['_GLOBAL']['hide_preferences'] = true;
 \$prefs['_GLOBAL']['suppress_version_warning'] = true;
-\$prefs['ownCloud'] = array(
-	 'name'         =>  'ownCloud',
-	 'username'     =>  '%u', // login username
-	 'password'     =>  '%p', // login password
-	 'url'          =>  'https://${PRIMARY_HOSTNAME}/cloud/remote.php/dav/addressbooks/users/%u/contacts/',
-	 'active'       =>  true,
-	 'readonly'     =>  false,
-	 'refresh_time' => '02:00:00',
-	 'fixed'        =>  array('username','password'),
-	 'preemptive_auth' => '1',
-	 'hide'        =>  false,
-);
+\$prefs['ownCloud'] = [
+	'accountname' =>  'ownCloud',
+	'name'        =>  'ownCloud (%N)',
+	'username'    =>  '%u', // login username
+	'password'    =>  '%p', // login password
+	'ssl_noverify' => true,  // to allow our self-signed certificate
+	'extra_addressbooks' => [
+		[
+			'url'          =>  'https://localhost/cloud/remote.php/dav/addressbooks/users/%u/contacts/',
+			'active'       =>  true,
+			'readonly'     =>  false,
+			'refresh_time' => '02:00:00',
+			'fixed'        =>  [ 'username','password' ],
+		],
+	],
+];
 ?>
 EOF
 
